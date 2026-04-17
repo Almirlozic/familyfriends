@@ -1,10 +1,18 @@
-import { discoverValidationDepths } from "next/dist/server/app-render/instant-validation/instant-validation";
 import Image from "next/image";
+import Cards from "../components/Card";
+import Search from "../components/Search";
+import Dog from "@/components/Dog";
+import { Suspense } from "react";
 
-export default function Home() {
+export default function Home({ searchParams }) {
   return (
-    <div>
-      <Image src="https://placecats.com/neo/200/300" alt="A cat" width={200} height={300} />
-    </div>
+    <>
+      <main>
+        <Search />
+        <Suspense fallback={<p>Loading dogs...</p>}>
+          <Cards searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </>
   );
 }
